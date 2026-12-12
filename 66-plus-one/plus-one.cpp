@@ -11,7 +11,7 @@ public:
                 arr[i] = 0;
             }
         }
-        if(arr[0]==0 ){
+        if(arr[0]==0){
             arr.insert(arr.begin(),1);
         }
         return arr;
