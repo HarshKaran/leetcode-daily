@@ -1,41 +1,29 @@
 class Solution {
 public:
-    string largestPalindromic(string arr) {
-        vector<int> freq(10,0);
-        for(auto x:arr)
-            freq[x-'0']++;
+// Most optimized
+    string largestPalindromic(string num) {
+        vector<int> freq(10, 0);
+        for (char c : num) freq[c - '0']++;
 
-        int maxodd = INT_MIN, ind=-1;
-        bool hasmid = false;
         char mid = '0';
-        for(int i=0 ; i<10 ; i++){
-            if(freq[i]%2!=0) {
-                maxodd = max(maxodd,freq[i]); 
-                ind = i;  // mid value is i
-                mid = char('0'+i);
-                hasmid = true;
-            }
+        bool hasmid = false;
+        for (int d = 9; d >= 0; d--) {
+            if (freq[d] % 2) { mid = char('0' + d); hasmid = true; break; }
         }
-        string left ="", right="";
-        for(int i=9; i>=0;i--){
-            if(freq[i]==0)   continue;
-            int pairs = freq[i]/2;
-            for(int j=0;j<pairs;j++){
-                left += char('0' + i);
-            }
+
+        string left = "";
+        for (int d = 9; d >= 0; d--)
+            left.append(freq[d] / 2, char('0' + d));
+
+        if (!hasmid && left.empty()) return "0";
+
+        if (left.empty() || left[0] == '0') {
+            // no usable leading digit; best is a single digit
+            return hasmid ? string(1, mid) : "0";
         }
-        if (left.empty() && !hasmid) {
-            return "0";
-        }
-        right = left;
-        string ans = left;
-        sort(right.begin(),right.end());
-        if(left[0] == '0')
-            return hasmid ? string(1,mid) : "0";
-        if(hasmid==true)
-            ans = left + mid + right;
-        else
-            ans = left + right;
-        return ans;
+
+        string right = left;
+        reverse(right.begin(), right.end());
+        return left + (hasmid ? string(1, mid) : "") + right;
     }
 };
