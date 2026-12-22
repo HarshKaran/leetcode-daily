@@ -1,21 +1,20 @@
 class Solution {
 public:
-    bool check(int n,unordered_set<int>&s){
-        if(n==1)    return true;
-        if(s.find(n)!=s.end())
-            return false;
-        s.insert(n);
-        int sum=0;
-        while(n>0){
-            int d = n%10;
+    // using fast and slow pointers
+    int square(int n){
+        int sum = 0;
+        for(int i=n ; i>0 ; i/=10){
+            int d = i%10;
             sum += d*d;
-            n = n/10;
         }
-        return check(sum,s);
+        return sum;
     }
     bool isHappy(int n) {
-        unordered_set<int>s;
-       // s.insert(n);
-        return check(n,s);
+        int slow = n, fast = square(n);
+        while(slow!=fast && fast!=1){
+            slow = square(slow);
+            fast = square(square(fast));
+        }
+        return fast==1 ;
     }
 };
