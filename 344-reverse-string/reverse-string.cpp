@@ -1,6 +1,6 @@
 class Solution {
 public:
-    void swap(char a, char b){
+    void swap(char &a, char &b){
         char temp = a;
         a = b;
         b = temp;
@@ -8,10 +8,7 @@ public:
     void reverseString(vector<char>& s) {
         int l = 0 , r = s.size()-1;
         while(l<=r){
-            //swap(s[l],s[r]);
-            char temp = s[l];
-            s[l] = s[r];
-            s[r] = temp;
+            swap(s[l],s[r]);
             l++;r--;
         }
     }
