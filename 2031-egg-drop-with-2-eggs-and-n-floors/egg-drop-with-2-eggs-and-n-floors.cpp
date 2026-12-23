@@ -1,7 +1,7 @@
 class Solution {
 public:
     int twoEggDrop(int n) {
-        int x = 1;
+        int x = sqrt(n);
         while(x*(x+1)/2<n){
            x++;
         }
