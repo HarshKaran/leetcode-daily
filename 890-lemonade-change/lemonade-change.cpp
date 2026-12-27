@@ -31,14 +31,6 @@ public:
                 else return false;
             }
         }
-        for(int i = 0; i<3 ; i++){
-            if(i==0)
-                tot += temp[i]*5;
-            else if(i==1)
-                tot += temp[i]*10;
-            else
-                tot += temp[i]*20;
-        }
         return true;
     }
 };
