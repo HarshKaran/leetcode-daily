@@ -11,9 +11,8 @@ public:
                 c++;
                 i++;j++;
             }
-            else{
+            else
                 j++;
-            }
         }
         return c;
     }
