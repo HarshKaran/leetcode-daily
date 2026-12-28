@@ -1,15 +1,15 @@
 class Solution {
 public:
     vector<int> countPoints(vector<vector<int>>& points, vector<vector<int>>& queries) {
-        int totcircles = queries.size() , totalpoints = points.size();
         vector<int> ans;
+        ans.reserve(queries.size());
 
-        for(auto c : queries){
-            int h = c[0] , k = c[1] , r = c[2] , count = 0;;
-            for(auto p: points){
-                int x = p[0] , y = p[1];
-                if((x-h)*(x-h) + (y-k)*(y-k) <= r*r){
-                    count++;
+        for (const auto& c : queries) {
+            int h = c[0], k = c[1], r2 = c[2] * c[2], count = 0;
+            for (const auto& p : points) {
+                int dx = p[0] - h, dy = p[1] - k;
+                if (dx * dx + dy * dy <= r2) {
+                    ++count;
                 }
             }
             ans.push_back(count);
